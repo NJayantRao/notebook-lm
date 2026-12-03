@@ -131,6 +131,9 @@ export function AddYouTubeSourceDialog({
                   required
                   className="h-10 rounded-xl border-white/10 bg-white/[0.03]"
                 />
+                <p className="text-xs text-muted-foreground">
+                  Works with videos that have English or Hindi captions.
+                </p>
               </div>
 
               <div className="space-y-2">

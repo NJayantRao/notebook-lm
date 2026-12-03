@@ -29,6 +29,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { getErrorMessage } from "@/lib/api";
 import type { Source, SourceType } from "@/lib/types";
 import {
   createTextSource,
@@ -59,13 +60,15 @@ export function AddSourceDialog({
   open,
   onOpenChange,
   workspaceId,
+  initialSourceType = "pdf",
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   workspaceId: string;
+  initialSourceType?: SourceType;
 }) {
   const queryClient = useQueryClient();
-  const [sourceType, setSourceType] = useState<SourceType>("pdf");
+  const [sourceType, setSourceType] = useState<SourceType>(initialSourceType);
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [url, setUrl] = useState("");
@@ -74,7 +77,7 @@ export function AddSourceDialog({
   const [error, setError] = useState<string | null>(null);
 
   const resetForm = () => {
-    setSourceType("pdf");
+    setSourceType(initialSourceType);
     setTitle("");
     setContent("");
     setUrl("");
@@ -132,9 +135,7 @@ export function AddSourceDialog({
       onOpenChange(false);
     },
     onError: (cause) => {
-      setError(
-        cause instanceof Error ? cause.message : "Could not add source."
-      );
+      setError(getErrorMessage(cause));
     },
   });
 
@@ -284,6 +285,11 @@ export function AddSourceDialog({
                   required
                   className={inputClass}
                 />
+                {sourceType === "yt_url" && (
+                  <p className="text-xs text-muted-foreground">
+                    Works with videos that have English or Hindi captions.
+                  </p>
+                )}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="source-title">

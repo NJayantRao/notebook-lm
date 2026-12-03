@@ -168,7 +168,11 @@ const saveYouTubeImport = async (
     content: null,
     url: `https://www.youtube.com/watch?v=${videoId}`,
     status: "pending",
-    metadata: { videoId, importedFrom: input.url },
+    metadata: {
+      videoId,
+      importedFrom: input.url,
+      useVideoTitle: !input.title,
+    },
   });
   logger.info("source.created", {
     sourceId: source.id,

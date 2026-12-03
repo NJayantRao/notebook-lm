@@ -49,7 +49,23 @@ const STATUS_STYLES: Record<SourceListItem["status"], string> = {
   failed: "border-destructive/25 bg-destructive/10 text-destructive",
 };
 
-export function WorkspaceSourceRow({ source }: { source: SourceListItem }) {
+const CAPTION_LANGUAGE_NAMES: Record<string, string> = {
+  en: "English",
+  hi: "Hindi",
+};
+
+const captionLanguageName = (code: string): string => {
+  const base = code.trim().toLowerCase().split(/[-_]/)[0] ?? "";
+  return CAPTION_LANGUAGE_NAMES[base] ?? code.trim().toUpperCase();
+};
+
+export function WorkspaceSourceRow({
+  source,
+  onPasteTranscript,
+}: {
+  source: SourceListItem;
+  onPasteTranscript?: () => void;
+}) {
   const queryClient = useQueryClient();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -82,6 +98,14 @@ export function WorkspaceSourceRow({ source }: { source: SourceListItem }) {
   });
   const actionPending = retryMutation.isPending || deleteMutation.isPending;
   const title = cleanTitle(source.title);
+  const captionLabel =
+    source.sourceType === "yt_url" &&
+    source.status === "ready" &&
+    source.captionLanguage
+      ? `${captionLanguageName(source.captionLanguage)}${
+          source.captionAuto ? " (auto-generated)" : ""
+        }`
+      : null;
 
   return (
     <>
@@ -97,9 +121,14 @@ export function WorkspaceSourceRow({ source }: { source: SourceListItem }) {
             <p className="truncate text-sm font-medium text-foreground">
               {title}
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              {SOURCE_LABELS[source.sourceType]}
-            </p>
+            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+              <span>{SOURCE_LABELS[source.sourceType]}</span>
+              {captionLabel && (
+                <span className="rounded-full border border-border bg-muted px-1.5 py-0.5 text-[11px] font-medium text-foreground/80">
+                  Captions: {captionLabel}
+                </span>
+              )}
+            </div>
           </div>
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -154,10 +183,29 @@ export function WorkspaceSourceRow({ source }: { source: SourceListItem }) {
             {busy && <LoaderCircle className="size-3 animate-spin" />}
             {source.status}
           </span>
-          {source.status === "failed" && source.processingError && (
-            <span className="truncate text-xs text-destructive">
-              {source.processingError}
-            </span>
+          {source.status === "failed" && (
+            <div className="min-w-0 text-right">
+              {source.processingError && (
+                <p className="truncate text-xs text-destructive">
+                  {source.processingError}
+                </p>
+              )}
+              {source.sourceType === "yt_url" && (
+                onPasteTranscript ? (
+                  <button
+                    type="button"
+                    onClick={onPasteTranscript}
+                    className="mt-0.5 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                  >
+                    You can also paste the transcript as text
+                  </button>
+                ) : (
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    You can also paste the transcript as text
+                  </p>
+                )
+              )}
+            </div>
           )}
         </div>
         {actionError && (

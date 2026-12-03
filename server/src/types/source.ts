@@ -12,5 +12,15 @@ export type SourceMetadata = Record<string, unknown> & {
   chunkCount?: number;
   pageCount?: number;
   transcriptStarts?: number[];
+  captionLanguage?: string;
+  captionAuto?: boolean;
+  detectedScript?: "devanagari" | "latin" | "mixed" | "unknown";
+  availableLanguages?: Array<{
+    code: string;
+    name: string;
+    auto: boolean;
+  }>;
+  durationSeconds?: number;
+  useVideoTitle?: boolean;
   indexedAt?: string;
 };

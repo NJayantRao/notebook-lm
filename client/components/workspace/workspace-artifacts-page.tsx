@@ -480,7 +480,7 @@ export function WorkspaceArtifactsPage({
   ];
 
   return (
-    <main className="mx-auto flex min-h-0 w-full max-w-[1320px] flex-1 flex-col overflow-y-auto px-5 py-8 sm:px-8">
+    <main className="mx-auto flex min-h-0 w-full max-w-[1320px] flex-1 flex-col px-5 py-8 sm:px-8">
       <header className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <h1 className="font-heading text-4xl font-medium tracking-tight">
@@ -591,106 +591,112 @@ export function WorkspaceArtifactsPage({
         </div>
       </div>
 
-      <section ref={createRowRef} className="mt-6 scroll-mt-6">
-        <p className="mb-3 text-sm text-muted-foreground">Make something new</p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {TILES.map(({ type, title, caption, icon: Icon, accent }) => (
-            <button
-              key={type}
-              type="button"
-              onClick={() => openGenerateDialog(type)}
-              className="group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span
-                className="relative flex aspect-[1.4] items-center justify-center overflow-hidden rounded-2xl border border-border text-[color:var(--tile-accent)] transition-transform group-hover:-translate-y-0.5"
-                style={
-                  {
-                    "--tile-accent": accent,
-                    backgroundImage:
-                      "radial-gradient(circle at 75% 15%, color-mix(in oklch, var(--tile-accent) 24%, transparent), transparent 55%), linear-gradient(140deg, color-mix(in oklch, var(--tile-accent) 16%, var(--surface)), var(--surface-2))",
-                  } as CSSProperties
-                }
+      <div className="no-scrollbar min-h-0 flex-1 overflow-y-auto">
+        <section ref={createRowRef} className="mt-6 scroll-mt-6">
+          <p className="mb-3 text-sm text-muted-foreground">
+            Make something new
+          </p>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            {TILES.map(({ type, title, caption, icon: Icon, accent }) => (
+              <button
+                key={type}
+                type="button"
+                onClick={() => openGenerateDialog(type)}
+                className="group text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Icon className="size-10 stroke-[1.4]" />
-                <span className="absolute inset-0 opacity-20 [background-image:radial-gradient(var(--tile-accent)_0.7px,transparent_0.7px)] [background-size:8px_8px]" />
-              </span>
-              <span className="mt-2 block text-sm font-medium text-foreground">
-                {title}
-              </span>
-              <span className="mt-0.5 block text-xs text-muted-foreground">
-                {caption}
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
-
-      {actionError && (
-        <p role="alert" className="mt-5 text-sm text-destructive">
-          {actionError}
-        </p>
-      )}
-
-      <section className="mt-8 flex-1">
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-heading text-2xl">
-            {typeFilter === "all" ? "Your artifacts" : TYPE_TAB_LABELS[typeFilter]}
-          </h2>
-          <span className="text-xs text-muted-foreground">
-            {filteredArtifacts.length} {filteredArtifacts.length === 1 ? "item" : "items"}
-          </span>
-        </div>
-        {artifactsQuery.isLoading ? (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {[0, 1, 2].map((item) => (
-              <div
-                key={item}
-                className="aspect-[1.2] animate-pulse rounded-2xl bg-muted"
-              />
+                <span
+                  className="relative flex aspect-[1.4] items-center justify-center overflow-hidden rounded-2xl border border-border text-[color:var(--tile-accent)] transition-transform group-hover:-translate-y-0.5"
+                  style={
+                    {
+                      "--tile-accent": accent,
+                      backgroundImage:
+                        "radial-gradient(circle at 75% 15%, color-mix(in oklch, var(--tile-accent) 24%, transparent), transparent 55%), linear-gradient(140deg, color-mix(in oklch, var(--tile-accent) 16%, var(--surface)), var(--surface-2))",
+                    } as CSSProperties
+                  }
+                >
+                  <Icon className="size-10 stroke-[1.4]" />
+                  <span className="absolute inset-0 opacity-20 [background-image:radial-gradient(var(--tile-accent)_0.7px,transparent_0.7px)] [background-size:8px_8px]" />
+                </span>
+                <span className="mt-2 block text-sm font-medium text-foreground">
+                  {title}
+                </span>
+                <span className="mt-0.5 block text-xs text-muted-foreground">
+                  {caption}
+                </span>
+              </button>
             ))}
           </div>
-        ) : artifactsQuery.isError ? (
-          <div
-            role="alert"
-            className="rounded-2xl border border-destructive/25 bg-destructive/5 p-4 text-sm text-destructive"
-          >
-            {getErrorMessage(artifactsQuery.error)}
-          </div>
-        ) : filteredArtifacts.length === 0 ? (
-          <div className="flex min-h-56 flex-col items-center justify-center rounded-2xl border border-dashed border-border px-6 text-center">
-            <Sparkles className="size-6 text-muted-foreground" />
-            <h3 className="mt-3 font-heading text-2xl">
-              {artifacts.length === 0
-                ? "Your first artifact starts here"
-                : "No artifacts match"}
-            </h3>
-            <p className="mt-1 max-w-md text-sm text-muted-foreground">
-              {artifacts.length === 0
-                ? "Choose a format above to turn your sources into something useful."
-                : "Try another search or filter."}
-            </p>
-          </div>
-        ) : (
-          <div
-            className={cn(
-              view === "grid"
-                ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
-                : "space-y-3"
-            )}
-          >
-            {filteredArtifacts.map((artifact) => (
-              <ArtifactCard
-                key={artifact.id}
-                artifact={artifact}
-                workspaceId={workspaceId}
-                view={view}
-                onDelete={(target) => setDeleteTarget(target)}
-                onActionError={setActionError}
-              />
-            ))}
-          </div>
+        </section>
+
+        {actionError && (
+          <p role="alert" className="mt-5 text-sm text-destructive">
+            {actionError}
+          </p>
         )}
-      </section>
+
+        <section className="mt-8">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="font-heading text-2xl">
+              {typeFilter === "all"
+                ? "Your artifacts"
+                : TYPE_TAB_LABELS[typeFilter]}
+            </h2>
+            <span className="text-xs text-muted-foreground">
+              {filteredArtifacts.length} {filteredArtifacts.length === 1 ? "item" : "items"}
+            </span>
+          </div>
+          {artifactsQuery.isLoading ? (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {[0, 1, 2].map((item) => (
+                <div
+                  key={item}
+                  className="aspect-[1.2] animate-pulse rounded-2xl bg-muted"
+                />
+              ))}
+            </div>
+          ) : artifactsQuery.isError ? (
+            <div
+              role="alert"
+              className="rounded-2xl border border-destructive/25 bg-destructive/5 p-4 text-sm text-destructive"
+            >
+              {getErrorMessage(artifactsQuery.error)}
+            </div>
+          ) : filteredArtifacts.length === 0 ? (
+            <div className="flex min-h-56 flex-col items-center justify-center rounded-2xl border border-dashed border-border px-6 text-center">
+              <Sparkles className="size-6 text-muted-foreground" />
+              <h3 className="mt-3 font-heading text-2xl">
+                {artifacts.length === 0
+                  ? "Your first artifact starts here"
+                  : "No artifacts match"}
+              </h3>
+              <p className="mt-1 max-w-md text-sm text-muted-foreground">
+                {artifacts.length === 0
+                  ? "Choose a format above to turn your sources into something useful."
+                  : "Try another search or filter."}
+              </p>
+            </div>
+          ) : (
+            <div
+              className={cn(
+                view === "grid"
+                  ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                  : "space-y-3"
+              )}
+            >
+              {filteredArtifacts.map((artifact) => (
+                <ArtifactCard
+                  key={artifact.id}
+                  artifact={artifact}
+                  workspaceId={workspaceId}
+                  view={view}
+                  onDelete={(target) => setDeleteTarget(target)}
+                  onActionError={setActionError}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      </div>
 
       <Dialog
         open={dialogType !== null}
