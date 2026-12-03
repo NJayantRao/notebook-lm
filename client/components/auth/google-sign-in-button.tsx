@@ -62,7 +62,7 @@ export function GoogleSignInButton({
       type="button"
       variant="outline"
       className={cn(
-        "h-11 w-full justify-center gap-3 rounded-xl border-white/10 bg-white/[0.03] text-foreground hover:bg-white/[0.06]",
+        "h-11 w-full justify-center gap-3 rounded-xl border-border bg-card text-card-foreground hover:bg-muted",
         className
       )}
       onClick={handleGoogle}

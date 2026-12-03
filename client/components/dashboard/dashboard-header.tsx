@@ -22,8 +22,7 @@ export function DashboardHeader({
     hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 
   return (
-    <header className="border-b border-white/5 bg-[#05070d]/40 px-4 pb-6 pt-16 backdrop-blur-sm sm:px-6 lg:px-8 lg:pt-8">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1
             suppressHydrationWarning
@@ -39,7 +38,7 @@ export function DashboardHeader({
           <Button
             variant="outline"
             onClick={onAddWebsite}
-            className="h-10 rounded-xl border-white/10 bg-white/[0.03] px-4 text-sm font-medium hover:bg-white/[0.06]"
+            className="h-10 rounded-xl px-4 text-sm font-medium"
           >
             <Globe className="mr-1.5 h-4 w-4" />
             Add Website
@@ -47,7 +46,7 @@ export function DashboardHeader({
           <Button
             variant="outline"
             onClick={onAddYouTube}
-            className="h-10 rounded-xl border-white/10 bg-white/[0.03] px-4 text-sm font-medium hover:bg-white/[0.06]"
+            className="h-10 rounded-xl px-4 text-sm font-medium"
           >
             <PlayCircle className="mr-1.5 h-4 w-4" />
             Add YouTube
@@ -55,20 +54,19 @@ export function DashboardHeader({
           <Button
             variant="outline"
             onClick={onUploadPdf}
-            className="h-10 rounded-xl border-white/10 bg-white/[0.03] px-4 text-sm font-medium hover:bg-white/[0.06]"
+            className="h-10 rounded-xl px-4 text-sm font-medium"
           >
             <FileUp className="mr-1.5 h-4 w-4" />
             Upload PDF
           </Button>
           <Button
             onClick={onNewWorkspace}
-            className="btn-gradient-primary h-10 rounded-xl px-4 text-sm font-medium shadow-[0_8px_30px_rgba(71,123,255,0.3)]"
+            className="btn-gradient-primary h-10 rounded-xl px-4 text-sm font-medium"
           >
             <Plus className="mr-1.5 h-4 w-4" />
             New Workspace
           </Button>
         </div>
       </div>
-    </header>
   );
 }

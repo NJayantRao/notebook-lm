@@ -17,15 +17,15 @@ export function OverviewCards({
       label: "Total Workspaces",
       value: totalWorkspaces,
       icon: FolderKanban,
-      accent: "from-[#477BFF]/20 to-[#477BFF]/5",
-      iconColor: "text-[#7aa2ff]",
+      accent: "from-brand/20 to-brand/5",
+      iconColor: "text-brand",
     },
     {
       label: "Total Sources",
       value: totalSources,
       icon: FileText,
-      accent: "from-[#42D8F5]/20 to-[#42D8F5]/5",
-      iconColor: "text-[#42D8F5]",
+      accent: "from-brand-cyan/20 to-brand-cyan/5",
+      iconColor: "text-brand-cyan",
       hint: "Across loaded workspaces",
     },
     {
@@ -33,7 +33,7 @@ export function OverviewCards({
       value: processedSources,
       icon: CheckCircle2,
       accent: "from-emerald-500/20 to-emerald-500/5",
-      iconColor: "text-emerald-400",
+      iconColor: "text-success",
       hint: "Ready for insights",
     },
   ];
@@ -46,7 +46,7 @@ export function OverviewCards({
           return (
             <Card
               key={card.label}
-              className="relative overflow-hidden border-white/10 bg-white/[0.02] p-5"
+              className="relative overflow-hidden border-border bg-card p-5"
             >
               <div
                 className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${card.accent} blur-2xl`}
@@ -63,7 +63,7 @@ export function OverviewCards({
                     </p>
                   )}
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-muted/40">
                   <Icon className={`h-5 w-5 ${card.iconColor}`} />
                 </div>
               </div>

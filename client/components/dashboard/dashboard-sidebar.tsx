@@ -62,8 +62,8 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
         const className = cn(
           "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors",
           active
-            ? "bg-white/[0.06] text-foreground"
-            : "text-muted-foreground hover:bg-white/[0.04] hover:text-foreground"
+            ? "bg-accent text-accent-foreground"
+            : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
         );
 
         if (isHash) {
@@ -109,9 +109,9 @@ function UserFooter({
     .toUpperCase();
 
   return (
-    <div className="mt-auto border-t border-white/5 p-3">
+    <div className="mt-auto border-t border-sidebar-border p-3">
       <div className="flex items-center gap-3 rounded-xl px-2 py-2">
-        <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-white/10 bg-gradient-to-br from-[#477BFF]/30 to-[#42D8F5]/20 text-xs font-medium text-foreground">
+        <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-border bg-gradient-to-br from-brand/30 to-brand-cyan/20 text-xs font-medium text-foreground">
           {user?.image ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -135,7 +135,7 @@ function UserFooter({
       <Button
         variant="ghost"
         onClick={onLogout}
-        className="mt-1 w-full justify-start gap-3 rounded-xl px-3 text-muted-foreground hover:bg-white/[0.04] hover:text-foreground"
+        className="mt-1 w-full justify-start gap-3 rounded-xl px-3 text-muted-foreground hover:bg-accent hover:text-accent-foreground"
       >
         <LogOut className="h-4 w-4" />
         Log out
@@ -155,7 +155,7 @@ function SidebarBody({
 }) {
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-16 items-center border-b border-white/5 px-4">
+      <div className="flex h-16 items-center border-b border-sidebar-border px-4">
         <SiteLogo href="/dashboard" />
       </div>
       <NavLinks onNavigate={onNavigate} />
@@ -185,7 +185,7 @@ export function DashboardSidebar({ user }: { user?: SidebarUser }) {
 
   return (
     <>
-      <aside className="hidden w-64 shrink-0 border-r border-white/5 bg-[#070a12]/60 backdrop-blur-xl lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
+      <aside className="hidden w-64 shrink-0 border-r border-border bg-sidebar/95 backdrop-blur-xl lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col">
         <SidebarBody user={user} onLogout={handleLogout} />
       </aside>
 
@@ -196,7 +196,7 @@ export function DashboardSidebar({ user }: { user?: SidebarUser }) {
               <Button
                 variant="outline"
                 size="icon"
-                className="h-10 w-10 rounded-xl border-white/10 bg-[#101522]/80 backdrop-blur"
+                className="h-10 w-10 rounded-xl border-border bg-card/80 backdrop-blur"
                 aria-label="Open menu"
                 disabled={loggingOut}
               />
@@ -207,7 +207,7 @@ export function DashboardSidebar({ user }: { user?: SidebarUser }) {
           <SheetContent
             side="left"
             showCloseButton={false}
-            className="w-[280px] border-white/10 bg-[#070a12] p-0 sm:max-w-[280px]"
+            className="w-[280px] border-border bg-sidebar p-0 sm:max-w-[280px]"
           >
             <SidebarBody
               user={user}

@@ -15,12 +15,12 @@ export function SiteLogo({
     <Link
       href={href}
       className={cn(
-        "group inline-flex items-center gap-2 font-semibold tracking-tight text-foreground",
+        "group inline-flex items-center gap-2 rounded-lg font-semibold tracking-tight text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60",
         className
       )}
     >
-      <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-[#477BFF]/30 to-[#42D8F5]/20 shadow-[0_0_30px_rgba(71,123,255,0.25)]">
-        <Sparkles className="h-4 w-4 text-[#42D8F5]" />
+      <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-border bg-linear-to-br from-brand-blue/30 to-brand-cyan/20 shadow-[0_0_30px_var(--landing-glow-soft)]">
+        <Sparkles className="h-4 w-4 text-brand-cyan" />
       </span>
       {!compact && <span className="text-sm sm:text-base">NotebookLM</span>}
     </Link>

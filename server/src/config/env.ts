@@ -8,14 +8,46 @@ const optionalApiKey = z.preprocess(
   z.string().trim().min(1).optional()
 );
 
-const optionalBoolean = z.preprocess(
+const parseBoolean = (value: unknown): unknown => {
+  if (value === "" || value === undefined) return undefined;
+  if (value === true || value === "1" || value === "true") return true;
+  if (value === false || value === "0" || value === "false") return false;
+  return value;
+};
+
+const optionalBoolean = z.preprocess(parseBoolean, z.boolean().optional());
+
+const booleanWithDefault = (defaultValue: boolean) =>
+  z.preprocess(parseBoolean, z.boolean().default(defaultValue));
+
+const optionalUrl = z.preprocess(
+  (value) => (value === "" ? undefined : value),
+  z.url().optional()
+);
+
+const captionLanguageList = z.preprocess(
   (value) => {
     if (value === "" || value === undefined) return undefined;
-    if (value === true || value === "1" || value === "true") return true;
-    if (value === false || value === "0" || value === "false") return false;
-    return value;
+    if (Array.isArray(value)) {
+      return value.map((item) => String(item).trim().toLowerCase()).filter(Boolean);
+    }
+    if (typeof value !== "string") return value;
+    return value
+      .split(",")
+      .map((item) => item.trim().toLowerCase())
+      .filter(Boolean);
   },
-  z.boolean().optional()
+  z
+    .array(
+      z
+        .string()
+        .regex(
+          /^[a-z]{2,3}$/,
+          "Language codes must be 2-3 letter base codes, such as en or hi."
+        )
+    )
+    .min(1)
+    .default(["en", "hi"])
 );
 
 const envSchema = z.object({
@@ -85,6 +117,15 @@ const envSchema = z.object({
   INNGEST_DEV: optionalBoolean,
   INNGEST_SIGNING_KEY: optionalApiKey,
   INNGEST_EVENT_KEY: optionalApiKey,
+  // Preferred caption languages, in order. Codes are base languages such as
+  // en or hi so en-GB and hi-IN tracks both match.
+  YOUTUBE_CAPTION_LANGS: captionLanguageList,
+  YOUTUBE_ALLOW_OTHER_LANGS: booleanWithDefault(false),
+  YOUTUBE_TIMEOUT_MS: z.preprocess(
+    (value) => (value === "" || value === undefined ? undefined : value),
+    z.coerce.number().int().positive().default(20000)
+  ),
+  YOUTUBE_PROXY_URL: optionalUrl,
 });
 
 const parsed = envSchema.safeParse(process.env);

@@ -50,6 +50,8 @@ export type SourceListItem = Pick<
   "id" | "workspaceId" | "sourceType" | "title" | "status" | "createdAt"
 > & {
   processingError: string | null;
+  captionLanguage?: string | null;
+  captionAuto?: boolean | null;
 };
 
 export type SourcesPagination = {

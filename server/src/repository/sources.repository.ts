@@ -12,6 +12,8 @@ export type SourceListItem = Pick<
   "id" | "workspaceId" | "sourceType" | "title" | "status" | "createdAt"
 > & {
   processingError: string | null;
+  captionLanguage: string | null;
+  captionAuto: boolean | null;
 };
 export type SourceCleanupRecord = Pick<Source, "id" | "metadata" | "sourceType">;
 
@@ -80,6 +82,8 @@ const findSourcesByWorkspaceId = async (
       status: source.status,
       createdAt: source.createdAt,
       processingError: sql<string | null>`${source.metadata}->>'processingError'`,
+      captionLanguage: sql<string | null>`${source.metadata}->>'captionLanguage'`,
+      captionAuto: sql<boolean | null>`(${source.metadata}->>'captionAuto')::boolean`,
     })
     .from(source)
     .where(buildSourceConditions(workspaceId, filters))

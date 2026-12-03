@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuthSession } from "@/hooks/use-auth";
 import { getErrorMessage } from "@/lib/api";
-import type { SourceListItem } from "@/lib/types";
+import type { SourceListItem, SourceType } from "@/lib/types";
 import { listAllWorkspaceSources } from "@/services/source.service";
 
 type SourceStatusFilter = "all" | SourceListItem["status"];
@@ -23,6 +23,8 @@ export function WorkspaceSourcesPage({
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<SourceStatusFilter>("all");
   const [addSourceOpen, setAddSourceOpen] = useState(false);
+  const [addSourceInitialType, setAddSourceInitialType] =
+    useState<SourceType>("pdf");
   const sourcesQuery = useQuery({
     queryKey: ["sources", workspaceId],
     queryFn: () => listAllWorkspaceSources(workspaceId),
@@ -50,6 +52,11 @@ export function WorkspaceSourcesPage({
     });
   }, [search, sources, statusFilter]);
 
+  const openAddSource = (sourceType: SourceType = "pdf") => {
+    setAddSourceInitialType(sourceType);
+    setAddSourceOpen(true);
+  };
+
   return (
     <main className="mx-auto flex min-h-0 w-full max-w-4xl flex-1 flex-col px-5 py-8 sm:px-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
@@ -62,7 +69,7 @@ export function WorkspaceSourcesPage({
             workspace
           </p>
         </div>
-        <Button onClick={() => setAddSourceOpen(true)} className="rounded-full">
+        <Button onClick={() => openAddSource()} className="rounded-full">
           <Plus className="size-4" />
           Add source
         </Button>
@@ -98,7 +105,7 @@ export function WorkspaceSourcesPage({
         </select>
       </div>
 
-      <section className="mt-5 min-h-0 flex-1">
+      <section className="no-scrollbar mt-5 min-h-0 flex-1 overflow-y-auto">
         {sourcesQuery.isLoading ? (
           <div className="space-y-3" aria-label="Loading sources">
             {[0, 1, 2].map((row) => (
@@ -124,7 +131,7 @@ export function WorkspaceSourcesPage({
               grounded questions.
             </p>
             <Button
-              onClick={() => setAddSourceOpen(true)}
+              onClick={() => openAddSource()}
               className="mt-5 rounded-full"
             >
               <Plus className="size-4" />
@@ -138,16 +145,26 @@ export function WorkspaceSourcesPage({
         ) : (
           <ul className="space-y-3">
             {filteredSources.map((source) => (
-              <WorkspaceSourceRow key={source.id} source={source} />
+              <WorkspaceSourceRow
+                key={source.id}
+                source={source}
+                onPasteTranscript={
+                  source.sourceType === "yt_url"
+                    ? () => openAddSource("text")
+                    : undefined
+                }
+              />
             ))}
           </ul>
         )}
       </section>
 
       <AddSourceDialog
+        key={addSourceInitialType}
         open={addSourceOpen}
         onOpenChange={setAddSourceOpen}
         workspaceId={workspaceId}
+        initialSourceType={addSourceInitialType}
       />
     </main>
   );

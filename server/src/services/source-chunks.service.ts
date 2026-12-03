@@ -156,6 +156,38 @@ const createSourceChunks = async (source: SourceRecord): Promise<ChunkStats> => 
       }
     }
 
+    const totalChars = chunks.reduce(
+      (total, chunk) => total + chunk.content.length,
+      0
+    );
+    const totalTokens = chunks.reduce(
+      (total, chunk) => total + chunk.tokenCount,
+      0
+    );
+    const maxTokens = chunks.reduce(
+      (maximum, chunk) => Math.max(maximum, chunk.tokenCount),
+      0
+    );
+    logger.info("source.chunking.youtube_tokens", {
+      sourceId: source.id,
+      language:
+        typeof source.metadata.captionLanguage === "string"
+          ? source.metadata.captionLanguage
+          : "unknown",
+      chunkCount: chunks.length,
+      avgTokensPerChar:
+        totalChars === 0 ? 0 : Number((totalTokens / totalChars).toFixed(3)),
+      maxTokens,
+      chunkSize: CHUNK_SIZE,
+    });
+    if (maxTokens > CHUNK_SIZE) {
+      logger.warn("source.chunking.oversized_chunk", {
+        sourceId: source.id,
+        maxTokens,
+        chunkSize: CHUNK_SIZE,
+      });
+    }
+
     return saveChunks(source.id, chunks);
   }
 

@@ -99,10 +99,10 @@ function NewWorkspaceCard() {
       <button
         type="submit"
         disabled={!trimmed || mutation.isPending}
-        className={`mt-2 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg text-sm font-medium text-primary-foreground transition-colors disabled:cursor-not-allowed ${
+        className={`mt-2 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors disabled:cursor-not-allowed ${
           trimmed
-            ? "bg-primary hover:bg-primary/90"
-            : "bg-muted text-muted-foreground"
+            ? "bg-primary text-primary-foreground hover:bg-primary/90"
+            : "bg-muted text-foreground"
         }`}
       >
         {mutation.isPending ? (
