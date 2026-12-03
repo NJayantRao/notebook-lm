@@ -33,7 +33,7 @@ export function OverviewCards({
       value: processedSources,
       icon: CheckCircle2,
       accent: "from-emerald-500/20 to-emerald-500/5",
-      iconColor: "text-emerald-400",
+      iconColor: "text-success",
       hint: "Ready for insights",
     },
   ];
@@ -46,7 +46,7 @@ export function OverviewCards({
           return (
             <Card
               key={card.label}
-              className="relative overflow-hidden border-white/10 bg-white/[0.02] p-5"
+              className="relative overflow-hidden border-border bg-card p-5"
             >
               <div
                 className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${card.accent} blur-2xl`}
@@ -63,7 +63,7 @@ export function OverviewCards({
                     </p>
                   )}
                 </div>
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-muted/40">
                   <Icon className={`h-5 w-5 ${card.iconColor}`} />
                 </div>
               </div>

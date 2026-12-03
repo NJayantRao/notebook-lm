@@ -72,26 +72,26 @@ function statusMeta(status: SourceStatus) {
     case "ready":
       return {
         label: "Ready",
-        className: "border-emerald-500/20 bg-emerald-500/10 text-emerald-300",
+        className: "border-success/20 bg-success/10 text-success",
         icon: <CheckCircle2 className="h-3 w-3" />,
       };
     case "processing":
       return {
         label: "Processing",
-        className: "border-sky-500/20 bg-sky-500/10 text-sky-300",
+        className: "border-primary/20 bg-primary/10 text-primary",
         icon: <Loader2 className="h-3 w-3 animate-spin" />,
       };
     case "failed":
       return {
         label: "Failed",
-        className: "border-red-500/20 bg-red-500/10 text-red-300",
+        className: "border-destructive/20 bg-destructive/10 text-destructive",
         icon: <AlertCircle className="h-3 w-3" />,
       };
     case "pending":
     default:
       return {
         label: "Pending",
-        className: "border-white/10 bg-white/[0.04] text-muted-foreground",
+        className: "border-border bg-muted/40 text-muted-foreground",
         icon: <Clock3 className="h-3 w-3" />,
       };
   }
@@ -158,19 +158,19 @@ function SourceRow({ source }: { source: SourceListItem }) {
             </p>
             <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
               <span>{typeLabel(source.sourceType)}</span>
-              <span className="text-white/20">•</span>
+              <span className="text-muted-foreground/50">•</span>
               <span>Added {formatDate(source.createdAt)}</span>
             </div>
             {source.status === "failed" && source.processingError && (
               <p
-                className="mt-1 line-clamp-2 text-xs text-red-300"
+                className="mt-1 line-clamp-2 text-xs text-destructive"
                 title={source.processingError}
               >
                 {source.processingError}
               </p>
             )}
             {actionError && (
-              <p role="alert" className="mt-1 text-xs text-red-300">
+              <p role="alert" className="mt-1 text-xs text-destructive">
                 {actionError}
               </p>
             )}
@@ -240,11 +240,11 @@ function SourceRow({ source }: { source: SourceListItem }) {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="border-white/10 bg-transparent">
+            <AlertDialogCancel className="border-border bg-transparent">
               Cancel
             </AlertDialogCancel>
             <AlertDialogAction
-              className="bg-red-500/80 hover:bg-red-500"
+              className="bg-destructive/90 hover:bg-destructive"
               disabled={deleteMutation.isPending}
               onClick={() => deleteMutation.mutate()}
             >
@@ -277,27 +277,27 @@ export function RecentSources({
         </p>
       </div>
 
-      <Card className="border-white/10 bg-white/[0.02]">
+      <Card className="border-border bg-card">
         {!hasWorkspaces ? (
           <div className="p-6 text-sm text-muted-foreground">
             Create a workspace to start adding sources.
           </div>
         ) : loading ? (
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-border">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="flex items-center gap-4 p-4">
-                <div className="h-9 w-9 animate-pulse rounded-xl bg-white/10" />
+                <div className="h-9 w-9 animate-pulse rounded-xl bg-muted" />
                 <div className="flex-1 space-y-2">
-                  <div className="h-4 w-1/3 animate-pulse rounded bg-white/10" />
-                  <div className="h-3 w-1/4 animate-pulse rounded bg-white/10" />
+                  <div className="h-4 w-1/3 animate-pulse rounded bg-muted" />
+                  <div className="h-3 w-1/4 animate-pulse rounded bg-muted" />
                 </div>
-                <div className="h-5 w-16 animate-pulse rounded-full bg-white/10" />
+                <div className="h-5 w-16 animate-pulse rounded-full bg-muted" />
               </div>
             ))}
           </div>
         ) : sources.length === 0 ? (
           <div className="p-8 text-center">
-            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-muted-foreground">
+            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-muted/40 text-muted-foreground">
               <FileText className="h-5 w-5" />
             </div>
             <p className="text-sm font-medium text-foreground">

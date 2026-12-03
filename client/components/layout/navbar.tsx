@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Menu } from "lucide-react";
+import { useTheme } from "next-themes";
+import { Menu, Moon, Sun } from "lucide-react";
 
 import { AuthNavActions } from "@/components/landing/auth-nav-actions";
 import { SiteLogo } from "@/components/layout/site-logo";
@@ -23,6 +24,8 @@ const navItems = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const isDark = resolvedTheme !== "light";
 
   return (
     <header
@@ -56,6 +59,22 @@ export function Navbar() {
 
         <div className="flex shrink-0 items-center gap-1">
           <AuthNavActions />
+
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+            title={`Switch to ${isDark ? "light" : "dark"} mode`}
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            className="h-8 rounded-full px-2 text-muted-foreground hover:bg-(--landing-hover) hover:text-foreground sm:px-3"
+          >
+            <Sun className="hidden size-4 dark:block" />
+            <Moon className="size-4 dark:hidden" />
+            <span className="hidden text-xs sm:inline">
+              {isDark ? "Light mode" : "Dark mode"}
+            </span>
+          </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger

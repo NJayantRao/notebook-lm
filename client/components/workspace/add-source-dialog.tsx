@@ -223,10 +223,10 @@ export function AddSourceDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-[2rem] border-white/10 bg-[#1f1e1c] p-6 text-foreground sm:max-w-[800px] sm:p-8">
-        <DialogHeader className="-mx-6 -mt-6 border-b border-white/10 px-6 py-5 sm:-mx-8 sm:-mt-8 sm:px-8">
+      <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-[2rem] border-border bg-popover p-6 text-popover-foreground sm:max-w-[800px] sm:p-8">
+        <DialogHeader className="-mx-6 -mt-6 border-b border-border px-6 py-5 sm:-mx-8 sm:-mt-8 sm:px-8">
           <DialogTitle className="flex items-center gap-3 text-lg font-semibold">
-            <FileUp className="h-5 w-5 text-[#e65100]" />
+            <FileUp className="h-5 w-5 text-brand" />
             Ingest Source to Workspace
           </DialogTitle>
           <DialogDescription className="text-sm text-muted-foreground">
@@ -241,7 +241,7 @@ export function AddSourceDialog({
           <div
             role="tablist"
             aria-label="Source type"
-            className="grid grid-cols-5 gap-1 rounded-2xl border border-white/10 bg-[#1b1a19] p-2"
+            className="grid grid-cols-5 gap-1 rounded-2xl border border-border bg-muted/40 p-2"
           >
             {SOURCE_OPTIONS.map(({ type, label, icon: Icon }) => (
               <button
@@ -253,11 +253,11 @@ export function AddSourceDialog({
                 onClick={() => selectSourceType(type)}
                 className={`flex min-h-16 flex-col items-center justify-center gap-2 rounded-xl border border-transparent px-1 text-xs font-semibold transition-colors disabled:opacity-50 ${
                   sourceType === type
-                    ? "border-[#e65100]/25 bg-white/[0.03] text-foreground"
-                    : "text-muted-foreground hover:bg-white/[0.03] hover:text-foreground"
+                    ? "border-primary/25 bg-background text-foreground"
+                    : "text-muted-foreground hover:bg-background hover:text-foreground"
                 }`}
               >
-                <Icon className="h-5 w-5 text-[#e65100]" />
+                <Icon className="h-5 w-5 text-brand" />
                 <span>{label}</span>
               </button>
             ))}
@@ -344,12 +344,12 @@ export function AddSourceDialog({
                   htmlFor="source-file"
                   onDragOver={(event) => event.preventDefault()}
                   onDrop={handleFileDrop}
-                  className="flex min-h-52 cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-white/10 bg-[#242322] px-4 py-8 text-center transition-colors hover:border-[#e65100]/50 hover:bg-white/[0.03] focus-within:ring-2 focus-within:ring-[#e65100]/40"
+                  className="flex min-h-52 cursor-pointer flex-col items-center justify-center rounded-3xl border-2 border-dashed border-border bg-muted/25 px-4 py-8 text-center transition-colors hover:border-primary/50 hover:bg-muted/50 focus-within:ring-2 focus-within:ring-primary/40"
                 >
                   <UploadCloud className="mb-4 h-10 w-10 text-muted-foreground" />
                   <p className="text-sm font-medium">
                     Drag and drop or{" "}
-                    <span className="text-[#e65100]">browse your file</span>
+                    <span className="text-brand">browse your file</span>
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
                     {sourceType === "pdf"

@@ -78,10 +78,10 @@ export function AddWebsiteSourceDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="border-white/10 bg-[#1f1e1c] text-foreground sm:max-w-md">
+      <DialogContent className="border-border bg-popover text-popover-foreground sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-lg font-semibold">
-            <Globe className="h-4 w-4 text-[#fb923c]" />
+            <Globe className="h-4 w-4 text-brand" />
             Add a website
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
@@ -91,7 +91,7 @@ export function AddWebsiteSourceDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {workspaces.length === 0 ? (
-            <p className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-muted-foreground">
+            <p className="rounded-xl border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
               Create a workspace before adding a website.
             </p>
           ) : (
@@ -105,7 +105,7 @@ export function AddWebsiteSourceDialog({
                     setSelectedWorkspaceId(event.target.value)
                   }
                   disabled={mutation.isPending}
-                  className="h-10 w-full rounded-xl border border-white/10 bg-[#1f1e1c] px-3 text-sm text-foreground outline-none focus-visible:border-[#ea580c]/50 focus-visible:ring-3 focus-visible:ring-[#ea580c]/30 disabled:opacity-50"
+                  className="h-10 w-full rounded-xl border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-primary/50 focus-visible:ring-3 focus-visible:ring-primary/30 disabled:opacity-50"
                   required
                 >
                   <option value="" disabled>
@@ -129,7 +129,7 @@ export function AddWebsiteSourceDialog({
                   placeholder="https://example.com/article"
                   disabled={mutation.isPending}
                   required
-                  className="h-10 rounded-xl border-white/10 bg-white/[0.03]"
+                  className="h-10 rounded-xl border-input bg-background"
                 />
               </div>
 
@@ -144,7 +144,7 @@ export function AddWebsiteSourceDialog({
                   onChange={(event) => setTitle(event.target.value)}
                   placeholder="Use the page title"
                   disabled={mutation.isPending}
-                  className="h-10 rounded-xl border-white/10 bg-white/[0.03]"
+                  className="h-10 rounded-xl border-input bg-background"
                 />
               </div>
             </>
@@ -153,19 +153,19 @@ export function AddWebsiteSourceDialog({
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-200"
+              className="rounded-xl border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm text-destructive"
             >
               {error}
             </div>
           )}
 
-          <DialogFooter className="border-white/10 bg-white/[0.02]">
+          <DialogFooter className="border-border bg-muted/30">
             <Button
               type="button"
               variant="outline"
               onClick={() => handleOpenChange(false)}
               disabled={mutation.isPending}
-              className="border-white/10 bg-transparent hover:bg-white/[0.05]"
+              className="border-border bg-transparent"
             >
               Cancel
             </Button>

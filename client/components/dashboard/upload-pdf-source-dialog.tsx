@@ -109,7 +109,7 @@ export function UploadPdfSourceDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {workspaces.length === 0 ? (
-            <p className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-muted-foreground">
+            <p className="rounded-xl border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
               Create a workspace before uploading a PDF.
             </p>
           ) : (
@@ -147,7 +147,7 @@ export function UploadPdfSourceDialog({
                   onChange={handleFileChange}
                   disabled={mutation.isPending}
                   required
-                  className="h-11 rounded-xl border-white/10 bg-white/[0.03]"
+                  className="h-11 rounded-xl border-input bg-background"
                 />
                 {file && (
                   <p className="text-xs text-muted-foreground">
@@ -161,19 +161,19 @@ export function UploadPdfSourceDialog({
           {error && (
             <div
               role="alert"
-              className="rounded-xl border border-red-500/20 bg-red-500/10 px-3 py-2 text-sm text-red-200"
+              className="rounded-xl border border-destructive/20 bg-destructive/10 px-3 py-2 text-sm text-destructive"
             >
               {error}
             </div>
           )}
 
-          <DialogFooter className="border-white/10 bg-white/[0.02]">
+          <DialogFooter className="border-border bg-muted/30">
             <Button
               type="button"
               variant="outline"
               onClick={() => handleOpenChange(false)}
               disabled={mutation.isPending}
-              className="border-white/10 bg-transparent hover:bg-white/[0.05]"
+              className="border-border bg-transparent"
             >
               Cancel
             </Button>
