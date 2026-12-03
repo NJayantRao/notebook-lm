@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="flex-1 bg-[#05070d] px-4 py-16 sm:px-6 lg:px-8">
+    <main className="notebook-theme flex-1 bg-background px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl space-y-8">
         <SiteLogo />
         <div className="space-y-4">
@@ -29,7 +29,7 @@ export default function TermsPage() {
         </div>
         <Link
           href="/"
-          className="inline-flex text-sm text-[#42D8F5] transition-colors hover:text-foreground"
+          className="inline-flex text-sm text-primary transition-colors hover:text-foreground"
         >
           Back to home
         </Link>

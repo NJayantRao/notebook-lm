@@ -149,7 +149,7 @@ function SourceRow({ source }: { source: SourceListItem }) {
     <>
       <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-start gap-3">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-[#42D8F5]">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border bg-surface text-brand-cyan">
             <SourceIcon type={source.sourceType} />
           </div>
           <div className="min-w-0">
@@ -231,7 +231,7 @@ function SourceRow({ source }: { source: SourceListItem }) {
           if (!deleteMutation.isPending) setConfirmDelete(next);
         }}
       >
-        <AlertDialogContent className="border-white/10 bg-[#101522] text-foreground">
+        <AlertDialogContent className="border-border bg-popover text-foreground">
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this source?</AlertDialogTitle>
             <AlertDialogDescription className="text-muted-foreground">

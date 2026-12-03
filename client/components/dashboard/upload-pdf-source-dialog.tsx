@@ -95,10 +95,10 @@ export function UploadPdfSourceDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="border-white/10 bg-[#101522] text-foreground sm:max-w-md">
+      <DialogContent className="border-border bg-popover text-foreground sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-lg font-semibold">
-            <FileUp className="h-4 w-4 text-[#42D8F5]" />
+            <FileUp className="h-4 w-4 text-brand-cyan" />
             Upload a PDF
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
@@ -123,7 +123,7 @@ export function UploadPdfSourceDialog({
                     setSelectedWorkspaceId(event.target.value)
                   }
                   disabled={mutation.isPending}
-                  className="h-10 w-full rounded-xl border border-white/10 bg-[#101522] px-3 text-sm text-foreground outline-none focus-visible:border-[#477BFF]/50 focus-visible:ring-3 focus-visible:ring-[#477BFF]/30 disabled:opacity-50"
+                  className="h-10 w-full rounded-xl border border-input bg-background px-3 text-sm text-foreground outline-none focus-visible:border-primary/50 focus-visible:ring-3 focus-visible:ring-primary/30 disabled:opacity-50"
                   required
                 >
                   <option value="" disabled>

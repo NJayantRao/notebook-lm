@@ -1,32 +1,75 @@
 import Link from "next/link";
+
 import { SiteLogo } from "@/components/layout/site-logo";
 
-export function Footer() {
+export async function Footer() {
+  "use cache";
+
+  const year = new Date().getUTCFullYear();
+
   return (
-    <footer className="border-t border-white/5 bg-[#05070d]/60">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <div className="max-w-md space-y-3">
+    <footer className="border-t border-border/70 px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 lg:flex-row lg:items-start lg:justify-between">
+        <div className="max-w-sm space-y-3">
           <SiteLogo />
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            A personal AI knowledge space to bring your sources together and
-            discover insights through grounded conversations.
+          <p className="text-sm leading-6 text-muted-foreground">
+            A personal AI knowledge space for asking better questions of your
+            own sources.
           </p>
         </div>
-        <div className="flex items-center gap-6 text-sm text-muted-foreground">
-          <Link
-            href="/privacy"
-            className="transition-colors hover:text-foreground"
-          >
-            Privacy Policy
-          </Link>
-          <Link href="/terms" className="transition-colors hover:text-foreground">
-            Terms of Service
-          </Link>
+
+        <div className="grid grid-cols-2 gap-8 text-sm sm:grid-cols-3">
+          <div className="space-y-3">
+            <p className="text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+              Product
+            </p>
+            <div className="flex flex-col gap-2">
+              <a
+                href="#how-it-works"
+                className="text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/60"
+              >
+                How it works
+              </a>
+              <a
+                href="#features"
+                className="text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/60"
+              >
+                Features
+              </a>
+              <a
+                href="#studio"
+                className="text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/60"
+              >
+                Studio
+              </a>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <p className="text-[11px] font-medium tracking-[0.16em] text-muted-foreground uppercase">
+              Legal
+            </p>
+            <div className="flex flex-col gap-2">
+              <Link
+                href="/terms"
+                className="text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/60"
+              >
+                Terms
+              </Link>
+              <Link
+                href="/privacy"
+                className="text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/60"
+              >
+                Privacy
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
-      <div className="border-t border-white/5 py-4">
-        <p className="mx-auto max-w-7xl px-4 text-xs text-muted-foreground/70 sm:px-6 lg:px-8">
-          © 2026 NotebookLM. All rights reserved.
+
+      <div className="mx-auto mt-8 max-w-6xl border-t border-border/60 pt-4">
+        <p className="text-xs text-muted-foreground">
+          © {year} NotebookLM. All rights reserved.
         </p>
       </div>
     </footer>
